@@ -97,7 +97,7 @@ const About = () => {
                 <p>Developed corporate banking applications.</p>
               </div>
               <div>
-                <h4 className='font-semibold'>Product Engineer at <strong>Tagit India</strong> (2021-2024)</h4>
+                <h4 className='font-semibold'>Product Engineer at <strong>Tata Consultancy Services</strong> (2021-2024)</h4>
                 <p>Worked on global banking platforms in the banking and financial sectors.</p>
               </div>
             </div>
