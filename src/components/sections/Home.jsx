@@ -10,8 +10,7 @@ const Home = () => {
             Hi, I'm Minu Valentina Z
           </h1>
           <p className="text-gray-300 text-lg mb-8 max-w-lg mx-auto">
-            Frontend Developer — crafting sleek, responsive, and user-focused web experiences.
-          </p>
+Evolved from Product Engineer to Lead Engineer and now a Certified Project Manager, combining technical expertise with project leadership.          </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4 mb-6">
             <a href="#projects" className="bg-blue-500 text-white py-3 px-6 rounded font-medium hover:-translate-y-0.5 hover:shadow-lg transition">
               View Projects
