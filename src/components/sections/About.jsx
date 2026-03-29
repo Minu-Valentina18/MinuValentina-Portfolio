@@ -48,6 +48,8 @@ const About = () => {
               <h3 className='text-xl font-bold mb-4'>🏅Certifications</h3>
  
                 <li><strong>Google Project Management Professional Certificate</strong></li>
+                <li><strong>Microsoft Certified: Azure AI Fundamentals (AI 900)</strong></li>
+
 
               </ul>
             </div>
