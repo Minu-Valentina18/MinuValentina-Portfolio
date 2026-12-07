@@ -115,7 +115,7 @@ const About = () => {
                 <h3 className="text-xl font-bold mb-4">🏅 Certifications</h3>
                 <ul className="space-y-3 text-gray-300">
                   <li className="border-l-2 border-cyan-400/50 pl-3">
-                    <strong>Project Managemenr Professional-PMP (2026-Present)</strong>
+                    <strong>Project Management Professional-PMP (2026-Present)</strong>
                   </li>
                   <li className="border-l-2 border-cyan-400/50 pl-3">
                     <strong>Google Project Management Professional Certificate</strong>
