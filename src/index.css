@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: "Space Grotesk", sans-serif;
+  background: #05070d;
+  color: #f3f4f6;
+  scroll-behavior: smooth;
+}
+
+::selection { background: rgba(59, 130, 246, 0.4); }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #05070d; }
+::-webkit-scrollbar-thumb { background: #1e3a5f; border-radius: 8px; }
+
+section { scroll-margin-top: 4rem; }
+
+@layer utilities {
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+  .animate-blink { animation: blink 0.8s step-end infinite; }
+
+  @keyframes loading {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(250%); }
+  }
+  .animate-loading-bar { animation: loading 0.8s ease infinite; }
+}
+
+#title-welcome { color: #f3f4f6; }
+
+/* ---------- Reveal on scroll ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ---------- Ambient background ---------- */
+.aurora {
+  position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 15% 10%, rgba(37, 99, 235, 0.16), transparent 50%),
+    radial-gradient(ellipse at 85% 80%, rgba(34, 211, 238, 0.10), transparent 50%),
+    #05070d;
+}
+.aurora::after {
+  content: ""; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+}
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, -30px) scale(1.12); }
+}
+.aurora-blob {
+  position: absolute; border-radius: 9999px; filter: blur(90px); opacity: 0.35;
+  animation: drift 16s ease-in-out infinite;
+}
+
+/* Cursor glow (updated via CSS vars, no re-render) */
+.cursor-glow {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 30%), rgba(59,130,246,0.10), transparent 70%);
+}
+@media (pointer: coarse) { .cursor-glow { display: none; } }
+
+/* ---------- Glass + tilt cards ---------- */
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 1rem;
+}
+.tilt-card {
+  position: relative; isolation: isolate;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.2s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
+  will-change: transform;
+}
+.tilt-card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: radial-gradient(320px circle at var(--px, 50%) var(--py, 50%), rgba(59,130,246,0.16), transparent 60%);
+  opacity: 0; transition: opacity 0.3s ease; pointer-events: none;
+}
+.tilt-card:hover { border-color: rgba(59, 130, 246, 0.4); box-shadow: 0 10px 40px -12px rgba(59,130,246,0.35); }
+.tilt-card:hover::before { opacity: 1; }
+
+/* ---------- Text effects ---------- */
+@keyframes shimmer { to { background-position: 200% center; } }
+.text-shimmer {
+  background: linear-gradient(90deg, #3b82f6, #22d3ee, #60a5fa, #3b82f6);
+  background-size: 200% auto;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+/* ---------- Skill chips ---------- */
+@keyframes chip-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.92); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.chip {
+  animation: chip-in 0.45s ease both;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+.chip:hover {
+  transform: translateY(-3px) scale(1.05);
+  background: rgba(59, 130, 246, 0.28);
+  color: #bfdbfe;
+  box-shadow: 0 6px 18px -6px rgba(59,130,246,0.6);
+}
+
+/* ---------- Timeline ---------- */
+@keyframes ping-soft {
+  0% { box-shadow: 0 0 0 0 rgba(34,211,238,0.6); }
+  100% { box-shadow: 0 0 0 14px rgba(34,211,238,0); }
+}
+.pulse-dot { animation: ping-soft 1.8s ease-out infinite; }
+
+/* ---------- Hero ---------- */
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.float-slow { animation: float-y 5s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
